@@ -1,0 +1,23 @@
+[package]
+name = "sw8-addon-machines"
+# Its own version, the same as in package/sw8shop-addon.toml.
+version = "0.1.7"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+
+[[bin]]
+name = "sw8shop-machines"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sw8-platform = { git = "https://github.com/sw8shop/sw8shop.git", tag = "contract-18", features = ["folder"] }
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# A repository of its own, also where it is a submodule of sw8shop.
+[workspace]

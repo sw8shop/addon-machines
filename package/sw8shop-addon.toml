@@ -1,0 +1,63 @@
+manifest_version = 15
+id = "machines"
+name = "Machine store"
+version = "0.1.7"
+description = "Shows the machines of this computer with their memory, CPU, GPU and disk, and which of them the project uses"
+guide = """
+A machine is this computer, a remote sw8shop or an SSH host. `list` prints those that the project uses, as JSON. Connect to one with `ssh TARGET`, the user sets up the logins.
+`add` takes TARGET [NAME], for example `sw8shop addon run machines add me@build.local Build server`, and the project then uses it. `values` takes a TARGET, or nothing for this computer, and gives {"error": ...} for a machine that it cannot read. The user is asked before `add`, because it changes the list of the whole computer, and before `values`, because it logs in to the machine."""
+
+[[actions]]
+id = "list"
+title = "List the machines that the project uses"
+command = ["bin/sw8shop-machines", "list"]
+
+[[actions]]
+id = "add"
+title = "Add a machine to this computer and use it in the project"
+command = ["bin/sw8shop-machines", "add"]
+asks = true
+computer = true
+
+[[actions]]
+id = "values"
+title = "Show the memory, CPU, GPU and disk of a machine"
+command = ["bin/sw8shop-machines", "values"]
+asks = true
+computer = true
+slow = true
+
+[[actions]]
+id = "all"
+title = "List every machine of this computer, and whether the project uses it"
+command = ["bin/sw8shop-machines", "all"]
+computer = true
+guide = false
+
+[[actions]]
+id = "on"
+title = "Use a machine in the project"
+command = ["bin/sw8shop-machines", "on"]
+guide = false
+
+[[actions]]
+id = "off"
+title = "Stop using a machine in the project"
+command = ["bin/sw8shop-machines", "off"]
+guide = false
+
+[[actions]]
+id = "rename"
+title = "Name a machine of this computer, or clear its name"
+command = ["bin/sw8shop-machines", "rename"]
+asks = true
+computer = true
+guide = false
+
+[[actions]]
+id = "remove"
+title = "Remove a machine from this computer and so from every project"
+command = ["bin/sw8shop-machines", "remove"]
+asks = true
+computer = true
+guide = false
